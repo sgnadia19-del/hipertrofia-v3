@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>Hipertrofia V3 — Registro de Entreno</title>
+  <meta name="description" content="Registro de entrenamiento para la rutina HIPERTROFIA V3 con estética nativa iOS." />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- iOS / iPhone PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hipertrofia V3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <!-- Favicon & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Translucent iOS Navigation Bar -->
+    <header class="top-header">
+      <div class="top-header-inner">
+        <div class="brand-block">
+          <span class="brand-kicker" id="header-day-code">DÍA 1 DE 5</span>
+          <h1 class="brand-title">Hipertrofia V3</h1>
+        </div>
+        <div class="top-actions">
+          <button id="btn-open-settings" class="ios-icon-btn" type="button" aria-label="Copia de seguridad y ajustes" title="Ajustes y copia de seguridad">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- iOS Segmented Control for Days (visible in Entreno view) -->
+      <div id="day-tabs-wrap" class="segmented-wrap">
+        <nav id="day-tabs-bar" class="segmented-control" aria-label="Días de la rutina">
+          <!-- Rendered by JS -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Views Container -->
+    <main class="main-content" id="main-content">
+      <!-- VIEW 1: ENTRENO -->
+      <section id="view-entreno" class="app-view active" aria-label="Entrenamiento actual">
+        <!-- Day Summary Card -->
+        <div id="day-summary-card" class="ios-card day-summary-card">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Collapsible Guidelines Accordion (iOS Settings disclosure row) -->
+        <details id="guidelines-accordion" class="ios-card guidelines-accordion">
+          <summary class="guidelines-summary">
+            <div class="guidelines-summary-left">
+              <span class="guidelines-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4" />
+                  <path d="M12 8h.01" />
+                </svg>
+              </span>
+              <div class="guidelines-title-col">
+                <span class="guidelines-title">Pautas del entrenamiento</span>
+                <span class="guidelines-preview">Calentamiento · 1-2 RIR · Progresión</span>
+              </div>
+            </div>
+            <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="guidelines-body">
+            <p class="guidelines-exact">
+              Calentamiento: 5-8 min + series de aproximación. 1-2 RIR. Aumenta repeticiones y después peso. Jueves y domingo: descanso.
+            </p>
+            <div class="guidelines-chips">
+              <span class="ios-chip chip-orange">1-2 RIR</span>
+              <span class="ios-chip chip-blue">+Reps → +Peso</span>
+              <span class="ios-chip chip-neutral">5-8 min + aprox.</span>
+              <span class="ios-chip chip-neutral">Jue &amp; Dom: Descanso</span>
+            </div>
+          </div>
+        </details>
+
+        <!-- Exercise Cards List -->
+        <div id="exercises-list" class="exercises-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Finish Workout Footer -->
+        <div class="workout-footer">
+          <button id="btn-finish-workout" class="ios-btn-primary" type="button">
+            <span class="btn-finish-main">Finalizar entrenamiento</span>
+            <span id="btn-finish-sub" class="btn-finish-sub">0 de 17 series completadas</span>
+          </button>
+          <button id="btn-clear-day" class="ios-btn-plain" type="button">
+            Limpiar checks del día
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: HISTORIAL -->
+      <section id="view-historial" class="app-view" aria-label="Historial de entrenamientos">
+        <div class="section-header-row">
+          <h2 class="ios-large-title">Historial</h2>
+          <button id="btn-history-backup" class="ios-text-btn" type="button">
+            Backup
+          </button>
+        </div>
+
+        <div id="history-stats-strip" class="stats-strip">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="history-filter-row" class="filter-pills-row">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="history-list" class="history-list">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- VIEW 3: PROGRESO -->
+      <section id="view-progreso" class="app-view" aria-label="Progreso por ejercicio">
+        <div class="section-header-row">
+          <h2 class="ios-large-title">Progreso</h2>
+          <div class="metric-segmented" role="group" aria-label="Métrica del gráfico">
+            <button type="button" class="metric-seg-btn active" data-metric="maxWeight">Peso máx</button>
+            <button type="button" class="metric-seg-btn" data-metric="volume">Volumen</button>
+          </div>
+        </div>
+
+        <div class="search-box-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input id="progress-search" class="ios-search-input" type="search" placeholder="Buscar ejercicio" autocomplete="off" />
+        </div>
+
+        <div id="progress-filter-row" class="filter-pills-row">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="progress-list" class="progress-list">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Dynamic Island Style Floating Rest Timer -->
+    <aside id="rest-timer-bar" class="rest-timer-island hidden" aria-live="polite" aria-label="Temporizador de descanso">
+      <div class="island-content">
+        <div class="island-meta-row">
+          <span class="island-dot" aria-hidden="true"></span>
+          <span id="timer-label" class="island-label">DESCANSO</span>
+          <span class="island-sep" aria-hidden="true">·</span>
+          <span id="timer-exercise-name" class="island-exercise">Press de banca</span>
+        </div>
+        <div class="island-main-row">
+          <span id="timer-display" class="island-time">01:30</span>
+          <div class="island-controls">
+            <button id="timer-minus" class="island-btn" type="button" aria-label="Restar 15 segundos">-15</button>
+            <button id="timer-toggle" class="island-btn island-btn-primary" type="button" aria-label="Pausar o reanudar">
+              <span id="timer-toggle-icon" class="island-icon-slot"></span>
+            </button>
+            <button id="timer-plus" class="island-btn" type="button" aria-label="Sumar 15 segundos">+15</button>
+            <button id="timer-close" class="island-btn island-btn-close" type="button" aria-label="Cerrar temporizador">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="island-progress-track">
+        <div id="timer-progress-fill" class="island-progress-fill"></div>
+      </div>
+    </aside>
+
+    <!-- iOS Translucent Bottom Tab Bar -->
+    <nav class="bottom-tab-bar" aria-label="Navegación principal">
+      <button type="button" class="tab-item active" data-view="entreno" aria-current="page">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 6.5h11" />
+          <path d="M6.5 17.5h11" />
+          <path d="M3 10v4" />
+          <path d="M6.5 7v10" />
+          <path d="M17.5 7v10" />
+          <path d="M21 10v4" />
+          <path d="M6.5 12h11" />
+        </svg>
+        <span>Entreno</span>
+      </button>
+      <button type="button" class="tab-item" data-view="historial">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="3" />
+          <path d="M16 2v4" />
+          <path d="M8 2v4" />
+          <path d="M3 10h18" />
+          <path d="M8 14h.01" />
+          <path d="M12 14h.01" />
+          <path d="M16 14h.01" />
+          <path d="M8 18h.01" />
+          <path d="M12 18h.01" />
+        </svg>
+        <span>Historial</span>
+      </button>
+      <button type="button" class="tab-item" data-view="progreso">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18" />
+          <path d="m7 14 4-4 3 3 6-7" />
+        </svg>
+        <span>Progreso</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Finalizar entrenamiento (iOS Bottom Sheet) -->
+  <div id="modal-finish" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-finish-title">
+    <div class="modal-sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="modal-finish-title" class="modal-title">Finalizar entrenamiento</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-finish" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-finish-summary" class="finish-summary-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="form-field">
+        <label for="session-note-input" class="field-label">Nota opcional</label>
+        <textarea id="session-note-input" class="ios-textarea" rows="2" placeholder="Sensaciones, RIR, objetivo próxima semana..."></textarea>
+      </div>
+      <p id="modal-finish-warning" class="modal-warning hidden"></p>
+      <div class="modal-actions">
+        <button type="button" class="ios-btn-secondary" data-close-modal="modal-finish">Cancelar</button>
+        <button type="button" id="btn-confirm-finish" class="ios-btn-primary-sm">Guardar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Copia de seguridad y Google Sheets (iOS Settings Sheet) -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="modal-settings-title" class="modal-title">Ajustes y respaldo</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-settings" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label">COPIA DE SEGURIDAD (JSON)</span>
+        <div class="ios-card settings-card">
+          <p class="settings-desc">
+            Tus entrenamientos se guardan automáticamente en este dispositivo. Exporta un archivo JSON para respaldar o migrar tus datos.
+          </p>
+          <div class="settings-btn-row">
+            <button type="button" id="btn-export-json" class="ios-btn-tinted">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Exportar JSON</span>
+            </button>
+            <label class="ios-btn-secondary file-upload-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Importar JSON</span>
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label">GOOGLE SHEETS (APPS SCRIPT)</span>
+        <div class="ios-card settings-card">
+          <p class="settings-desc">
+            Pega la URL de tu Web App de Apps Script para enviar cada sesión al finalizar vía <code>enviarASheets(sesion)</code>.
+          </p>
+          <div class="form-field">
+            <input id="sheets-url-input" class="ios-field-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" aria-label="URL Web App de Google Apps Script" />
+          </div>
+          <label class="ios-switch-row">
+            <span>Enviar al finalizar entrenamiento</span>
+            <input id="sheets-autosync-toggle" class="ios-switch" type="checkbox" />
+          </label>
+          <div class="settings-btn-row">
+            <button type="button" id="btn-save-sheets" class="ios-btn-primary-sm">Guardar URL</button>
+            <button type="button" id="btn-test-sheets" class="ios-btn-secondary">Enviar última</button>
+          </div>
+          <p id="sheets-status-msg" class="sheets-status-msg"></p>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label">TEMPORIZADOR</span>
+        <div class="ios-card settings-card">
+          <label class="ios-switch-row no-margin">
+            <span>Aviso sonoro al terminar el descanso</span>
+            <input id="sound-toggle" class="ios-switch" type="checkbox" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Pill Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
